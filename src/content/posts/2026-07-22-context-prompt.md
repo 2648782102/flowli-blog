@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-system prompt是为了给模型提供更多条件，更多的词元去做概率分布，计算范围更具体化，而思考过程本身是一种预测机制，因为训练的时候是一步一步的进行计算训练，所以ai也学会了一步一步的推到计算，不断构建和更新 Context，从而影响下一步 Token 的预测
+system prompt 是为了给模型提供更多条件，更多的词元去做概率分布，计算范围更具体化，而思考过程本身是一种预测机制，因为训练的时候是一步一步的进行计算训练，所以 ai 也学会了一步一步地推导计算，不断构建和更新 Context，从而影响下一步 Token 的预测
 
 <figure class="note-figure" data-pagefind-ignore>
 <div class="note-figure-scroll">
@@ -43,8 +43,8 @@ system prompt是为了给模型提供更多条件，更多的词元去做概率�
     <rect x="644" y="142" width="22" height="34" rx="2"/>
     <rect x="676" y="156" width="22" height="20" rx="2"/>
   </g>
-  <text class="fs" x="34" y="205">语义 token 组成的上下文</text>
-  <text class="fs" x="262" y="205">Hidden State 逐层演化</text>
+  <text class="fs" x="34" y="205">上下文由一条 token 序列组成</text>
+  <text class="fs" x="262" y="205">每层重新加权，Hidden State 逐层更新</text>
   <text class="fs" x="516" y="205">下一个 token 的条件概率</text>
 </svg>
 </div>
@@ -56,7 +56,7 @@ system prompt是为了给模型提供更多条件，更多的词元去做概率�
 
 System Prompt 并不是直接"设定了一个向量方向"，而是通过向 Context 中加入一组具有明确语义的 Token 向量，使它们在 Transformer 的多层 Attention 中持续参与信息交互，从而逐步影响 Hidden State 的演化，最终改变下一 Token 的概率分布。
 
-**Agent本质不断扩充 Context。**
+**Agent 本质是不断扩充 Context。**
 
 **AI 应用开发，本质上就是设计 Context 的生命周期（Context Lifecycle）**
 

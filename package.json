@@ -15,6 +15,7 @@
 		"font:couplet": "node scripts/build-couplet-font.mjs",
 		"font:site": "node scripts/generate-site-fonts.mjs",
 		"css:check": "node scripts/check-css-architecture.mjs",
+		"figures:check": "node scripts/check-note-figures.mjs",
 		"visual:baseline": "node scripts/visual-check.mjs --update",
 		"visual:check": "node scripts/visual-check.mjs"
 	},

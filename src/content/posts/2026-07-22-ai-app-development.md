@@ -24,7 +24,7 @@ draft: false
     <rect x="34" y="112" width="112" height="26" rx="3"/>
     <rect x="34" y="152" width="126" height="26" rx="3"/>
     <path d="M180 124 H 280" marker-end="url(#arrow-app)"/>
-    <rect x="546" y="72" width="140" height="26" rx="3" class="accent"/>
+    <rect x="546" y="72" width="140" height="26" rx="3"/>
     <rect x="546" y="112" width="112" height="26" rx="3"/>
     <rect x="546" y="152" width="126" height="26" rx="3"/>
     <path d="M440 124 H 540" marker-end="url(#arrow-app)"/>
@@ -32,10 +32,15 @@ draft: false
   <text class="fm" x="34" y="52">CONTEXT IN</text>
   <text class="fm" x="286" y="52">MODEL · 固定</text>
   <text class="fm" x="546" y="52">OUTPUT</text>
-  <text class="fs" x="34" y="200">系统提示 · 检索 · 工具结果 · 历史</text>
+  <text class="fs" x="52" y="89">系统提示</text>
+  <text class="fs" x="52" y="129">检索结果</text>
+  <text class="fs" x="52" y="169">工具结果 · 历史</text>
+  <text class="fs" x="564" y="89">回复文本</text>
+  <text class="fs" x="564" y="129">结构化数据</text>
+  <text class="fs" x="564" y="169">工具调用</text>
+  <text class="acc" x="34" y="220">应用层真正的工作量在这里</text>
   <text class="fs" x="300" y="90">权重不变</text>
   <text class="fs" x="300" y="112">变的是喂进去的东西</text>
-  <text class="fs" x="470" y="218">应用层真正的工作量在这里</text>
 </svg>
 </div>
 <p class="note-figure-hint" aria-hidden="true">横向滑动可看全图</p>
