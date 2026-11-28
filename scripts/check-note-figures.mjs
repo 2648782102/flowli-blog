@@ -1,57 +1,54 @@
 #!/usr/bin/env node
 /*
- * Guards the inline diagrams in post front matter bodies.
+ * 配图的静态检查。
  *
- * Why this exists: CommonMark ends an HTML block at the first blank line. A
- * blank line inside an inline `<svg>` therefore closes the block, and every
- * following line is parsed as Markdown — which renders the remaining SVG
- * source as a fenced code sample directly under a half-drawn figure. The page
- * still builds, `astro check` still passes, and it only shows up when you
- * look at the article.
+ * 配图现在由 src/figures/ 生成，正文里只写 `::figure[name]`。所以这里不再
+ * 需要反复检查正文里的 SVG 空行，而是守住三件更容易忘的事：
  *
- * Cleaned twice by hand already. This makes it mechanical.
+ *   1. 引用的图名存在，且没有登记了却没人用的孤儿图；
+ *   2. 定义文件的索引是最新的（新增图之后忘了跑 figures:sync）；
+ *   3. 正文里没有残留的手写 <svg>，避免两套出图路径并存。
+ *
+ * 几何层面的越界、超宽、重叠由 build-figure-index 负责，它在渲染时
+ * 就能拿到真实坐标。
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { FIGURES } from "../src/figures/defs-index.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const POSTS = path.join(ROOT, "src", "content", "posts");
 
 const errors = [];
+const used = new Set();
 
 for (const name of fs.readdirSync(POSTS)) {
-    if (!name.endsWith(".md")) continue;
-    const file = path.join(POSTS, name);
-    const source = fs.readFileSync(file, "utf8");
-    if (!source.includes("<svg")) continue;
+    if (!name.endsWith(".md") && !name.endsWith(".mdx")) continue;
+    const source = fs.readFileSync(path.join(POSTS, name), "utf8");
 
-    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
-
-    /* A blank line inside the block splits it. */
-    const svgs = [...body.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((match) => match[0]);
-    const opened = (body.match(/<svg\b/g) ?? []).length;
-    if (svgs.length !== opened) {
-        errors.push(`${name}: an <svg> element is not closed`);
+    if (/<svg\b/.test(source)) {
+        errors.push(`${name}: 仍有手写 <svg>，请改用 ::figure[name]`);
     }
-    for (const svg of svgs) {
-        if (/\n[ \t]*\n/.test(svg)) {
-            errors.push(`${name}: blank line inside <svg> — Markdown will close the block and print the rest as code`);
+
+    for (const match of source.matchAll(/^::figure\[([^\]]+)\]\s*$/gm)) {
+        const figure = match[1].trim();
+        used.add(figure);
+        if (!FIGURES[figure]) {
+            errors.push(`${name}: 引用了未登记的配图 "${figure}"`);
         }
     }
+}
 
-    /* Every figure needs an accessible name and a caption. */
-    const figures = body.match(/<figure class="note-figure"[\s\S]*?<\/figure>/g) ?? [];
-    for (const figure of figures) {
-        if (!/<svg[^>]*role="img"/.test(figure)) errors.push(`${name}: diagram is missing role="img"`);
-        if (!/<svg[^>]*aria-label="[^"]+"/.test(figure)) errors.push(`${name}: diagram is missing aria-label`);
-        if (!/<figcaption>/.test(figure)) errors.push(`${name}: diagram is missing a caption`);
-    }
+for (const name of Object.keys(FIGURES)) {
+    if (!used.has(name)) errors.push(`配图 "${name}" 已登记但没有文章使用`);
 }
 
 if (errors.length) {
-    console.error(errors.join("\n"));
+    console.error("配图检查失败：");
+    for (const error of errors) console.error(`- ${error}`);
     process.exit(1);
 }
 
-console.log("Note figures OK: no blank lines inside <svg>, all captioned.");
+console.log(`配图检查通过：${used.size} 张图，${Object.keys(FIGURES).length} 份定义，没有手写 SVG。`);

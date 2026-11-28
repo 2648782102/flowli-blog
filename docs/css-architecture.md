@@ -47,3 +47,7 @@ pnpm visual:check
 ```
 
 `css:check` 会验证目录归属、入口顺序、禁止的 `@import` 和硬编码 base。
+
+笔记配图的外观规则同样在 `components/skeuo-read.css`（`.note-figure` 系列）。
+图形的几何由 `src/figures/` 生成，字号常量与这里的 `text.fs` / `text.fm`
+必须一致，改动其中一边要同步另一边，详见 `docs/note-figures.md`。

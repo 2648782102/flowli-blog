@@ -44,6 +44,8 @@ pnpm visual:baseline  # 确认改动是有意的，刷新基线
 - `src/components`：导航、卡片、侧栏与交互组件。
 - `src/styles`：按 `foundation/`、`tokens/`、`materials/`、`layout/`、`components/`、`motion/` 六层组织的样式系统；入口顺序写在 `src/layouts/base.astro`。详见 [CSS 架构](docs/css-architecture.md)。
 - `src/content`：文章、作品、技能、时间线和页面正文。
+- `src/figures`：笔记配图的定义与绘制工具。文章里写 `::figure[名字]`，构建时
+  生成墨线示意图；越界、超宽、文字重叠会让构建失败。详见 [笔记配图](docs/note-figures.md)。
 - `public/favicon`：站点图标、浏览器标签图标与 PWA manifest。
 - `public/assets/fonts/noto`：自托管的 Noto Serif/Sans SC 字体子集。
 

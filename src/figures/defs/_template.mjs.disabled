@@ -1,0 +1,27 @@
+/*
+ * 新配图模板。复制成 xxx.mjs（去掉 .disabled）再改内容。
+ * 文件放进 src/figures/defs/ 后运行 pnpm figures:sync，正文里写 ::figure[xxx]。
+ *
+ * 约定：
+ *   - 画布宽度固定 720，高度按内容取值，一般 200–280；
+ *   - 不写颜色，只用 default / accent 两档；明暗主题由 CSS 变量接管；
+ *   - 文字一律走 kit.text / kit.box，不手算位置；
+ *   - 标签之间留 6pt 以上间距，检查脚本会报重叠。
+ */
+
+export const alt = "一句话描述这张图讲什么，供读屏使用";
+export const caption = "图注：一到两句，解释这张图想让读者看到什么。";
+export const view = [720, 240];
+
+export function draw(kit) {
+    /* 一个框：文字自动居中；多行用 lines: ["第一行", "第二行"]。 */
+    const left = kit.box({ x: 40, y: 100, w: 140, h: 40, label: "现在" });
+    const right = kit.box({ x: 500, y: 100, w: 140, h: 40, label: "目标", tone: "accent" });
+
+    /* 一条箭头：自动留出 4pt 间隙，不会插进框线。 */
+    kit.arrow({ from: [left.right, 120], to: [right.x, 120] });
+
+    /* 小标题用 fm（等宽、字距大），说明文字用 fs。 */
+    kit.text({ x: 40, y: 80, text: "BEFORE", tone: "fm" });
+    kit.text({ x: 40, y: 200, text: "一句补充说明" });
+}

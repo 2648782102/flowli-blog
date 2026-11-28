@@ -30,6 +30,7 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
+import { remarkFigure } from "./src/plugins/remark-figure.mjs";
 
 // Ref: https://astro.build/config
 export default defineConfig({
@@ -127,9 +128,13 @@ export default defineConfig({
     markdown: {
         remarkPlugins: [
             remarkMath,
+            remarkDirective,
+            /* 必须排在 remarkDirective 之后：那时 `::figure[name]` 才是
+               leafDirective 节点。又要排在字数统计之前，图注要计入阅读时间，
+               但图内标签不该被算成正文。 */
+            remarkFigure,
             remarkReadingTime,
             remarkExcerpt,
-            remarkDirective,
             remarkSectionize,
             parseDirectiveNode,
             remarkMermaid,
