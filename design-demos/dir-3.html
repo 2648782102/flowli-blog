@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>方向三 · 暗色编辑台</title>
+<!--
+Design decisions:
+- 借开发者作品集的左侧固定导航与单accent结构，但内容是博客文章，不是简历。
+- 深墨背景只有一个冰蓝状态色；不用荧光绿、渐变光晕、终端框、bento grid。
+- 大标题以衬线体承担人格，正文和元信息用无衬线，日期用等宽字。
+- 最新文章是展签式大条目，没有按钮式 CTA，只有一条细线链接。
+-->
+<style>
+@font-face{font-family:Noto Serif;src:url('../public/assets/fonts/noto/noto-serif-sc-700.woff2') format('woff2');font-weight:700}
+:root{--bg:#0d1015;--panel:#11161d;--ink:#e6ebf2;--muted:#8994a3;--line:#26303d;--accent:#8db6e8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;font-size:15px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.shell{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
+.rail{border-right:1px solid var(--line);padding:28px 32px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font-family:'Noto Serif',serif;font-size:26px;letter-spacing:-.05em}.role{margin-top:8px;color:var(--muted);font-size:12px}
+.nav{margin-top:42px;display:flex;flex-direction:column;gap:12px;font-size:14px}.nav a{color:var(--muted)}.nav a.active,.nav a:hover{color:var(--accent)}
+.rail-foot{margin-top:auto;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);line-height:1.9}
+.main{max-width:920px;padding:76px 8vw 120px}
+.eyebrow{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--accent);margin:0 0 26px}
+h1{font-family:'Noto Serif',serif;font-size:clamp(46px,5vw,66px);line-height:1.12;letter-spacing:-.05em;margin:0 0 26px;font-weight:700}
+.lede{max-width:620px;color:var(--muted);font-size:16px;line-height:1.9;margin:0 0 66px}
+.featured{border-top:1px solid var(--accent);border-bottom:1px solid var(--line);padding:30px 0 34px;display:grid;grid-template-columns:100px 1fr;gap:28px}
+.featured time{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding-top:8px}
+.featured h2{font-family:'Noto Serif',serif;font-size:30px;letter-spacing:-.035em;line-height:1.4;margin:0 0 12px;font-weight:700}
+.featured p{color:var(--muted);margin:0 0 18px;max-width:600px}
+.read{border-bottom:1px solid var(--accent);color:var(--accent);font-size:13px;padding-bottom:3px}
+.section{display:flex;justify-content:space-between;align-items:baseline;margin:46px 0 8px}
+.section h2{font-size:12px;letter-spacing:.16em;color:var(--muted);margin:0}.section span{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:100px 1fr auto;gap:28px;padding:21px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.row h3{font-family:'Noto Serif',serif;font-size:18px;letter-spacing:-.025em;margin:0;font-weight:700}
+.row span{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.row:hover h3{color:var(--accent)}
+.footer{margin-top:70px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+@media(max-width:900px){.shell{display:block}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px}.nav{margin-top:28px;flex-direction:row;flex-wrap:wrap;gap:18px}.rail-foot{display:none}.main{padding:54px 24px 90px}.featured,.row{grid-template-columns:1fr;gap:8px}.footer{padding:0 24px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div><div class="brand">flowli</div><div class="role">前端工程师 / 写作者</div></div>
+    <nav class="nav"><a class="active" href="#">首页</a><a href="#">归档</a><a href="#">作品</a><a href="#">技能</a><a href="#">关于</a></nav>
+    <div class="rail-foot">AVAILABLE FOR THOUGHTFUL WORK<br>WRITE · BUILD · OBSERVE</div>
+  </aside>
+  <main class="main">
+    <p class="eyebrow">independent notes on frontend &amp; tools</p>
+    <h1>把好奇心写下来</h1>
+    <p class="lede">这里保存那些不急着得到结论的片段：一次调试、一件工具、一个突然值得记下的日常。</p>
+    <a class="featured" href="#">
+      <time>2026/11/24</time>
+      <div>
+        <h2>agent 的输出越来越重要</h2>
+        <p>当 agent 使用增多，输出正在变成真正的界面：重点、层级、关键细节，不该被长篇大论藏起来。</p>
+        <span class="read">阅读全文</span>
+      </div>
+    </a>
+    <div class="section"><h2>RECENT WRITING</h2><span>09 entries</span></div>
+    <div class="list">
+      <a class="row" href="#"><time>2026/11/18</time><h3>agent 为什么总是按照人类的工作量来规划</h3><span>AI</span></a>
+      <a class="row" href="#"><time>2026/11/15</time><h3>把博客从能看改到耐看：一次拟物材质的重做</h3><span>DESIGN</span></a>
+      <a class="row" href="#"><time>2026/11/14</time><h3>一个 3px 的偏移 和它背后的 CSS 基线陷阱</h3><span>CSS</span></a>
+      <a class="row" href="#"><time>2026/11/13</time><h3>hover 位移 2px 为什么会出现横向滚动</h3><span>CSS</span></a>
+      <a class="row" href="#"><time>2026/11/12</time><h3>用 Astro 5 内容集合搭博客：几个实操记录</h3><span>ASTRO</span></a>
+      <a class="row" href="#"><time>2026/11/11</time><h3>深色模式不是把颜色反过来</h3><span>DESIGN</span></a>
+    </div>
+    <footer class="footer"><span>© 2026 flowli</span><span>RSS · ATOM · GITHUB</span></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重设计 A · 仪器台</title>
+<style>
+@font-face{font-family:NS;src:url('../public/assets/fonts/noto/noto-sans-sc-400.woff2') format('woff2')}
+@font-face{font-family:NS7;src:url('../public/assets/fonts/noto/noto-sans-sc-700.woff2') format('woff2')}
+@font-face{font-family:NM;src:url('../public/assets/fonts/noto/noto-serif-sc-700.woff2') format('woff2')}
+/* Instrument Desk: Braun/Rams order + existing warm skeuomorphic materials. */
+:root{--desk:#eee5d7;--paper:#f8efe0;--ink:#1b1a17;--soft:#5d5a52;--faint:#746d61;--metal:#ded6c7;--enamel:#f5ecdd;--well:#f4f0e6;--accent:#2b4a72;--line:rgb(38 30 18/.16)}
+@media(prefers-color-scheme:dark){:root{--desk:#101114;--paper:#1c2430;--ink:#edf1f6;--soft:#aab7c5;--faint:#7e8ea3;--metal:#272b31;--enamel:#232c39;--well:#19212b;--accent:#8db6e8;--line:rgb(237 241 246/.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.6 NS,-apple-system,'PingFang SC',sans-serif}
+a{color:inherit;text-decoration:none}
+.rail{height:58px;background:var(--metal);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #fff8 inset,0 2px 6px #0002;display:flex;align-items:center;gap:28px;padding:0 5vw}
+.brand{font:700 18px NM}.nav{display:flex;gap:6px}.nav a{padding:7px 12px;border-radius:4px;color:var(--soft);font-size:13px}.nav a:first-child{background:#00000010;color:var(--ink);box-shadow:0 1px 2px #0002 inset,0 -1px #fff8 inset}.clock{margin-left:auto;font:11px ui-monospace,Menlo,monospace;color:var(--soft)}
+.workbench{max-width:1280px;margin:0 auto;padding:42px 5vw 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+.index{background:var(--enamel);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 #fff9 inset,0 -1px 0 #0001 inset,0 3px 10px #0002;padding:22px 18px;height:max-content}
+.label{font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--faint)}.dial{margin:18px 0 30px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.dial strong{display:block;font:700 38px NM;line-height:1;letter-spacing:-.05em}.dial span{font-size:12px;color:var(--soft)}
+.channels a{display:flex;justify-content:space-between;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}.channels a:hover{color:var(--accent)}
+.screen{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 0 #fff9 inset,0 -1px 0 #0001 inset,0 8px 24px -12px #0006;overflow:hidden}
+.screen-head{height:38px;background:var(--metal);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:8px;font:10px ui-monospace,Menlo,monospace;color:var(--soft)}.led{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #ffffff70 inset}
+.screen-body{padding:52px 62px 64px}.eyebrow{font:10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--faint)}
+h1{font:700 clamp(42px,5vw,70px)/1.1 NM;letter-spacing:-.05em;margin:20px 0 20px}.lede{max-width:620px;color:var(--soft);font-size:16px;line-height:1.9}
+.readout{margin-top:44px;border-top:2px solid var(--ink);padding:24px 0 34px;display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:start}.readout time{font:11px ui-monospace,Menlo,monospace;color:var(--faint)}.readout h2{font:700 27px/1.4 NM;letter-spacing:-.03em;margin:0 0 10px}.readout p{margin:0;color:var(--soft)}.readout .value{font:700 34px NM;color:var(--accent)}
+.scale{border-top:1px solid var(--line);margin-top:12px}.tick{display:grid;grid-template-columns:90px 1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}.tick time{font:11px ui-monospace,Menlo,monospace;color:var(--faint)}.tick .tag{font:10px ui-monospace,Menlo,monospace;color:var(--faint)}
+@media(max-width:900px){.workbench{grid-template-columns:1fr;padding:24px 18px}.index{display:none}.screen-body{padding:36px 24px}.rail{padding:0 18px}.nav{display:none}.clock{margin-left:auto}}
+</style></head><body>
+<header class="rail"><span class="brand">flowli</span><nav class="nav"><a href="#">主页</a><a href="#">归档</a><a href="#">作品</a><a href="#">友链</a><a href="#">关于</a></nav><span class="clock">SIGNAL / WRITING / TOOLS</span></header>
+<main class="workbench">
+  <aside class="index"><div class="label">ARCHIVE INDEX</div><div class="dial"><strong>09</strong><span>条目 · 持续记录</span></div><div class="label">CHANNELS</div><nav class="channels"><a href="#">前端工程 <b>5</b></a><a href="#">视觉系统 <b>2</b></a><a href="#">工具观察 <b>2</b></a><a href="#">生活片段 <b>1</b></a></nav></aside>
+  <section class="screen"><div class="screen-head"><span class="led"></span> CURRENT ENTRY / 2026.11.24</div><div class="screen-body">
+    <p class="eyebrow">独立写作 / 前端工程 / 工具观察</p><h1>把好奇心写下来</h1><p class="lede">记录技术、工具与日常。这里保存那些不急着得到结论的片段：一次调试、一件工具、一个突然值得记下的日常。</p>
+    <a class="readout" href="#"><time>2026/11/24</time><div><h2>agent 的输出越来越重要</h2><p>重点、层级、真正关键的信息，不该被长篇大论藏起来。</p></div><span class="value">01</span></a>
+    <div class="scale">
+      <a class="tick" href="#"><time>2026/11/18</time><span>agent 为什么总是按照人类的工作量来规划</span><span class="tag">AI / 随笔</span></a>
+      <a class="tick" href="#"><time>2026/11/15</time><span>把博客从能看改到耐看：一次拟物材质的重做</span><span class="tag">DESIGN</span></a>
+      <a class="tick" href="#"><time>2026/11/14</time><span>一个 3px 的偏移 和它背后的 CSS 基线陷阱</span><span class="tag">CSS</span></a>
+      <a class="tick" href="#"><time>2026/11/13</time><span>hover 位移 2px 为什么会出现横向滚动</span><span class="tag">CSS</span></a>
+    </div>
+  </div></section>
+</main>
+</body></html>

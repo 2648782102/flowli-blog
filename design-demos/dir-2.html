@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>方向二 · 功能索引</title>
+<!--
+Design decisions:
+- 结构借 Are.na / Lobsters 的文本索引：少装饰、信息密度优先、蓝色只承担链接。
+- 不借品牌表达；这里没有渐变、圆角卡片、灰底或阴影。
+- 唯一强调色是链接蓝，只在当前行和链接上出现。
+- 主角是文章索引表；第一屏像打开一个可信的写作档案。
+-->
+<style>
+:root{--bg:#fbfbfa;--ink:#111318;--muted:#626873;--line:#d8dbe0;--link:#1a3cff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;font-size:15px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--ink);z-index:2;display:flex;align-items:center;min-height:50px;padding:0 5vw;gap:40px}
+.brand{font-weight:700;letter-spacing:-.02em}.bar nav{display:flex;gap:24px;font-size:13px}.bar nav a{padding:15px 0;border-bottom:2px solid transparent}.bar nav a:first-child,.bar nav a:hover{border-bottom-color:var(--link);color:var(--link)}
+.meta{margin-left:auto;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 5vw}
+.hero{display:grid;grid-template-columns:1fr 270px;gap:60px;border-bottom:1px solid var(--ink);padding:70px 0 54px}
+.tag{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--link);letter-spacing:.12em;margin:0 0 20px}
+h1{font-size:clamp(48px,5.8vw,76px);line-height:1.02;letter-spacing:-.065em;margin:0;max-width:820px;font-weight:700}
+.lede{font-size:15px;line-height:1.8;color:var(--muted);margin:32px 0 0;max-width:620px}
+.side{border-left:1px solid var(--line);padding-left:24px;margin-top:8px;font-size:13px;color:var(--muted)}
+.side dl{margin:0}.side dt{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);margin-top:18px}.side dd{margin:4px 0 0}
+.featured{border-bottom:1px solid var(--ink);padding:24px 0;display:grid;grid-template-columns:110px 1fr 200px;gap:30px;align-items:start}
+.featured time,.featured .type{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.featured h2{font-size:26px;line-height:1.35;letter-spacing:-.035em;margin:0 0 8px}.featured p{margin:0;color:var(--muted)}
+.index-title{display:flex;justify-content:space-between;align-items:baseline;margin:42px 0 10px}
+.index-title h2{font-size:13px;letter-spacing:.12em;margin:0}.index-title span{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.list{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:110px 1fr 240px 18px;gap:20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row time{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.row .title{letter-spacing:-.012em}.row .tags{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.row .arrow{color:var(--link);opacity:0;transform:translateX(-4px);transition:.16s}.row:hover .title{color:var(--link)}.row:hover .arrow{opacity:1;transform:none}
+.footer{margin-top:80px;border-top:1px solid var(--ink);padding:22px 0 50px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+@media(max-width:900px){.bar{gap:18px;padding:0 20px}.bar nav{display:none}.meta{margin-left:auto}.hero{grid-template-columns:1fr;padding:48px 0}.side{display:none}.featured{grid-template-columns:80px 1fr}.featured .type{display:none}.row{grid-template-columns:72px 1fr}.row .tags,.row .arrow{display:none}.wrap{padding:0 20px}.footer{margin:0 20px}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#">flowli</a><nav><a href="#">home</a><a href="#">archive</a><a href="#">projects</a><a href="#">friends</a><a href="#">about</a></nav><span class="meta">9 entries · updated 2026.11.24</span></header>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="tag">writing / frontend / tools</p>
+      <h1>把好奇心<br>写下来</h1>
+      <p class="lede">不急着得到结论的片段：一次调试、一件工具、一个突然值得记下的日常。</p>
+    </div>
+    <aside class="side">
+      <dl>
+        <dt>STATUS</dt><dd>持续更新</dd>
+        <dt>FOCUS</dt><dd>前端工程 / 视觉系统 / AI 工具</dd>
+        <dt>INDEX</dt><dd>9 篇文章 · 4 个分类 · 13 个标签</dd>
+      </dl>
+    </aside>
+  </section>
+  <a class="featured" href="#">
+    <time>2026/11/24</time>
+    <div><h2>agent 的输出越来越重要</h2><p>重点、层级、真正关键的信息，不该被长篇大论藏起来。</p></div>
+    <span class="type">LATEST / AI</span>
+  </a>
+  <div class="index-title"><h2>RECENT ENTRIES</h2><span>newest first</span></div>
+  <main class="list">
+    <a class="row" href="#"><time>2026/11/18</time><span class="title">agent 为什么总是按照人类的工作量来规划</span><span class="tags">AI / 随笔</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/15</time><span class="title">把博客从能看改到耐看：一次拟物材质的重做</span><span class="tags">css / design / skeuomorphism</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/14</time><span class="title">一个 3px 的偏移 和它背后的 CSS 基线陷阱</span><span class="tags">css / debugging / layout</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/13</time><span class="title">hover 位移 2px 为什么会出现横向滚动</span><span class="tags">css / debugging / overflow</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/12</time><span class="title">用 Astro 5 内容集合搭博客：几个实操记录</span><span class="tags">astro / static-site / github-pages</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/11</time><span class="title">深色模式不是把颜色反过来</span><span class="tags">css / design / dark-mode</span><span class="arrow">→</span></a>
+    <a class="row" href="#"><time>2026/11/10</time><span class="title">写在第一篇：为什么又开了一个博客</span><span class="tags">随笔</span><span class="arrow">→</span></a>
+  </main>
+</div>
+<footer class="footer"><span>© 2026 flowli</span><span>RSS · ATOM · SITEMAP · GITHUB PAGES</span></footer>
+</body>
+</html>

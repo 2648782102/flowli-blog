@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全新方向 B · 定义式文本索引</title>
+<style>
+/* B: Are.na mechanism only — define the site in plain text, then show evidence. Expression is a light editorial system with blue links. */
+:root{--bg:#f7f6f2;--fg:#151515;--muted:#5f5f5c;--line:#d8d6d0;--accent:#2b46d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
+.shell{max-width:1180px;margin:0 auto;padding:32px 6vw 80px}
+.top{display:flex;justify-content:space-between;border-bottom:1px solid var(--fg);padding-bottom:16px;margin-bottom:54px;font:12px ui-monospace,Menlo,monospace}.top nav{display:flex;gap:22px}
+.intro{display:grid;grid-template-columns:150px 1fr;gap:30px;margin-bottom:70px}.label{font:11px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.12em;padding-top:6px}
+.define{font:400 clamp(28px,4.2vw,54px)/1.25 Georgia,'Songti SC',serif;letter-spacing:-.035em;max-width:900px}.define .blue{color:var(--accent)}
+.items{border-top:1px solid var(--fg)}.item{display:grid;grid-template-columns:150px 1fr 140px;gap:30px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}.item time,.item .tags{font:11px ui-monospace,Menlo,monospace;color:var(--muted)}.item h2{font:400 20px Georgia,'Songti SC',serif;margin:0;letter-spacing:-.02em}.item:hover h2{color:var(--accent)}
+.section{margin-top:70px}.section-title{display:flex;justify-content:space-between;border-bottom:1px solid var(--fg);padding-bottom:12px;margin-bottom:22px;font:12px ui-monospace,Menlo,monospace}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.link{border-top:2px solid var(--fg);padding-top:14px}.link h3{font:400 22px Georgia,serif;margin:0 0 8px}.link p{color:var(--muted);font-size:13px;margin:0}
+@media(max-width:900px){.shell{padding:24px 20px}.top nav{display:none}.intro,.item{grid-template-columns:1fr;gap:8px}.links{grid-template-columns:1fr}}
+</style></head><body>
+<div class="shell">
+  <header class="top"><strong>flowli</strong><nav><a href="#">写作</a><a href="#">归档</a><a href="#">项目</a><a href="#">关于</a></nav><span>9 ENTRIES / 13 TAGS</span></header>
+  <section class="intro"><div class="label">flowli is...</div><div class="define">a. 一个记录前端工程与视觉判断的写作空间。<br>b. 一组关于工具、材料和思考方式的长期笔记。<br>c. <span class="blue">不急着得出结论，但愿意把过程写清楚。</span></div></section>
+  <section class="section">
+    <div class="section-title"><span>RECENT WRITING</span><span>newest first</span></div>
+    <main class="items">
+      <a class="item" href="#"><time>2026/11/24</time><h2>agent 的输出越来越重要</h2><span class="tags">AI / OUTPUT</span></a>
+      <a class="item" href="#"><time>2026/11/18</time><h2>agent 为什么总是按照人类的工作量来规划</h2><span class="tags">AI / NOTE</span></a>
+      <a class="item" href="#"><time>2026/11/15</time><h2>把博客从能看改到耐看</h2><span class="tags">DESIGN</span></a>
+      <a class="item" href="#"><time>2026/11/14</time><h2>一个 3px 的偏移 和它背后的 CSS 基线陷阱</h2><span class="tags">CSS</span></a>
+      <a class="item" href="#"><time>2026/11/13</time><h2>hover 位移 2px 为什么会出现横向滚动</h2><span class="tags">CSS</span></a>
+    </main>
+  </section>
+  <section class="section"><div class="section-title"><span>WHERE TO START</span><span>three doors</span></div>
+    <div class="links"><div class="link"><h3>写作</h3><p>完整的长文与过程记录。</p></div><div class="link"><h3>笔记</h3><p>零散但诚实的观察。</p></div><div class="link"><h3>实验</h3><p>关于界面和工具的小试验。</p></div></div>
+  </section>
+</div>
+</body></html>

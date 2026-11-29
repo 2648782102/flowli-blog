@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>方向一 · 书页版心</title>
+<!--
+Design decisions:
+- 版心偏左并上提，右侧留一道旁注栏；底部留大块空地脚，借“书页版心呼吸”的机制。
+- 颜色只有纸、墨、一枚朱印；朱印是全站唯一饱和色。
+- 标题使用中文衬线，正文使用系统无衬线，标签用等宽字作旁注。
+- 没有一个圆角卡片、灰色填充块或彩色左边条；最新文章用界线和留白建立层级。
+-->
+<style>
+@font-face{font-family:Noto Serif;src:url('../public/assets/fonts/noto/noto-serif-sc-700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Noto Sans;src:url('../public/assets/fonts/noto/noto-sans-sc-400.woff2') format('woff2');font-weight:400}
+:root{--paper:#f1ece1;--ink:#1b1a17;--soft:#5e5a52;--line:#cfc8b9;--seal:#9b2f24}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;font-size:15px;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 8vw;font-size:13px;letter-spacing:.08em}
+.nav{display:flex;gap:28px}.nav a{border-bottom:1px solid transparent;padding-bottom:3px}.nav a:hover{border-color:var(--ink)}
+.stage{max-width:1200px;margin:0 auto;padding:88px 8vw 160px;display:grid;grid-template-columns:minmax(0,720px) 180px;column-gap:100px;position:relative}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--soft);margin:0 0 28px}
+h1{font-family:'Noto Serif',serif;font-size:clamp(44px,5.2vw,72px);line-height:1.12;letter-spacing:-.055em;margin:0 0 28px;font-weight:700}
+.lede{font-size:17px;line-height:1.9;max-width:620px;color:var(--soft);margin:0 0 72px}
+.entry{border-top:1px solid var(--ink);padding:30px 0 38px;display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start}
+.entry time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--soft);padding-top:9px}
+.entry h2{font-family:'Noto Serif',serif;font-size:30px;line-height:1.4;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+.entry p{color:var(--soft);margin:0 0 24px;max-width:560px}
+.more{font-size:13px;border-bottom:1px solid var(--seal);color:var(--seal);padding-bottom:3px}
+.list{border-top:1px solid var(--line);margin-top:20px}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--soft)}
+.row h3{font-family:'Noto Serif',serif;font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}
+.row span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--soft)}
+.margin{border-left:1px solid var(--line);padding-left:22px;height:100%;position:relative}
+.vertical{writing-mode:vertical-rl;font-family:'Noto Serif',serif;letter-spacing:.28em;font-size:18px;color:#6e685e;height:260px}
+.verse{display:flex;flex-direction:row-reverse;gap:26px}
+.seal{position:absolute;top:310px;left:18px;width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--seal);color:var(--seal);font-family:'Noto Serif',serif;font-weight:700;font-size:17px}
+.note{margin-top:560px;font-size:12px;line-height:2;color:var(--soft)}
+.foot{border-top:1px solid var(--line);margin:0 8vw;padding:24px 0 40px;color:var(--soft);font-size:12px;display:flex;justify-content:space-between}
+@media(max-width:900px){.stage{grid-template-columns:1fr;padding:56px 24px 100px}.margin{display:none}.top{padding:0 24px}.nav{gap:14px}.entry,.row{grid-template-columns:1fr;gap:8px}.foot{margin:0 24px}}
+</style>
+</head>
+<body>
+<header class="top"><a href="#">flowli</a><nav class="nav"><a href="#">主页</a><a href="#">归档</a><a href="#">作品</a><a href="#">友链</a><a href="#">关于</a></nav><span>写作 · 工具 · 日常</span></header>
+<main class="stage">
+  <section>
+    <p class="kicker">独立写作 / 前端工程 / 工具观察</p>
+    <h1>把好奇心写下来</h1>
+    <p class="lede">记录技术、工具与日常。这里保存那些不急着得到结论的片段：一次调试、一件工具、一个突然值得记下的日常。</p>
+    <article class="entry">
+      <time datetime="2026-11-24">2026/11/24</time>
+      <div>
+        <p class="kicker" style="margin-bottom:12px">最新</p>
+        <h2>agent 的输出越来越重要</h2>
+        <p>随着 agent 的使用增多，输出质量正在变成比推理过程更重要的问题：重点、层级、真正关键的信息，不该被长篇大论藏起来。</p>
+        <a class="more" href="#">阅读全文</a>
+      </div>
+    </article>
+    <div class="list">
+      <a class="row" href="#"><time>2026/11/18</time><h3>agent 为什么总是按照人类的工作量来规划</h3><span>AI / 随笔</span></a>
+      <a class="row" href="#"><time>2026/11/15</time><h3>把博客从能看改到耐看：一次拟物材质的重做</h3><span>design / skeuomorphism</span></a>
+      <a class="row" href="#"><time>2026/11/14</time><h3>一个 3px 的偏移 和它背后的 CSS 基线陷阱</h3><span>css / debugging</span></a>
+      <a class="row" href="#"><time>2026/11/13</time><h3>hover 位移 2px 为什么会出现横向滚动</h3><span>css / overflow</span></a>
+      <a class="row" href="#"><time>2026/11/12</time><h3>用 Astro 5 内容集合搭博客：几个实操记录</h3><span>astro / static-site</span></a>
+    </div>
+  </section>
+  <aside class="margin">
+    <div class="verse"><div class="vertical">还如果熟自然红</div><div class="vertical">莫问如何修种</div></div>
+    <div class="seal">记</div>
+    <div class="note">版心偏左，地脚留白。<br>旁注不解释正文，只提示读法。</div>
+  </aside>
+</main>
+<footer class="foot"><span>© 2026 flowli 保留所有权利。</span><span>RSS　Atom　Sitemap</span></footer>
+</body>
+</html>

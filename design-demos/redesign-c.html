@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重设计 C · 长桌手稿</title>
+<style>
+@font-face{font-family:NS;src:url('../public/assets/fonts/noto/noto-sans-sc-400.woff2') format('woff2')}
+@font-face{font-family:NM;src:url('../public/assets/fonts/noto/noto-serif-sc-700.woff2') format('woff2')}
+@font-face{font-family:Brush;src:url('../src/assets/fonts/brush-poem.woff2') format('woff2');font-display:block}
+/* Long Desk Manuscript: Kenya Hara emptiness + dense Japanese magazine, rendered with the project's warm paper, metal ruler, brush weight. */
+:root{--desk:#eee5d7;--paper:#f8efe0;--ink:#1b1a17;--soft:#5d5a52;--faint:#746d61;--metal:#ded6c7;--enamel:#f5ecdd;--well:#f4f0e6;--accent:#2b4a72;--line:rgb(38 30 18/.15)}
+@media(prefers-color-scheme:dark){:root{--desk:#101114;--paper:#1c2430;--ink:#edf1f6;--soft:#aab7c5;--faint:#7e8ea3;--metal:#272b31;--enamel:#232c39;--well:#19212b;--accent:#8db6e8;--line:rgb(237 241 246/.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.7 NS,-apple-system,'PingFang SC',sans-serif}a{color:inherit;text-decoration:none}
+.rail{height:6px;background:var(--metal);box-shadow:0 1px 0 #fff9 inset,0 2px 5px #0002}
+.top{max-width:1220px;margin:0 auto;padding:28px 5vw 0;display:flex;justify-content:space-between;align-items:center;font-size:13px}.top nav{display:flex;gap:24px;color:var(--soft)}.top a:hover{color:var(--accent)}
+.desk{max-width:1220px;margin:0 auto;padding:46px 5vw 90px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 0 #fff9 inset,0 -1px 0 #0001 inset,0 10px 26px -16px #0007;padding:74px 88px 92px;position:relative;overflow:hidden}
+.brush{position:absolute;top:60px;right:-18px;writing-mode:vertical-rl;font:400 34px/1.1 Brush,serif;letter-spacing:.18em;color:color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
+.eyebrow{font:10px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--faint)}h1{font:700 clamp(40px,4.6vw,58px)/1.18 NM;letter-spacing:-.04em;margin:20px 0 22px;max-width:720px}.lede{max-width:560px;color:var(--soft);font-size:16px;line-height:1.95}
+.featured{margin-top:58px;padding-top:28px;border-top:2px solid var(--ink);display:grid;grid-template-columns:86px 1fr 100px;gap:24px}.featured time{font:11px ui-monospace,Menlo,monospace;color:var(--faint)}.featured h2{font:700 28px/1.4 NM;letter-spacing:-.03em;margin:0 0 12px}.featured p{color:var(--soft);margin:0}.featured .index{font:700 38px NM;color:var(--accent);text-align:right}
+.rules{border-top:1px solid var(--line);margin-top:18px}.row{display:grid;grid-template-columns:86px 1fr 160px 18px;gap:24px;padding:21px 0;border-bottom:1px solid var(--line);align-items:baseline}.row time{font:11px ui-monospace,Menlo,monospace;color:var(--faint)}.row h3{font:700 17px NM;letter-spacing:-.02em;margin:0}.row span{font:10px ui-monospace,Menlo,monospace;color:var(--faint)}.row b{color:var(--accent);font-weight:400;opacity:0}.row:hover b{opacity:1}
+.margin-note{position:absolute;left:18px;top:500px;writing-mode:vertical-rl;font:10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--faint)}
+@media(max-width:900px){.top{padding:20px 18px}.top nav{display:none}.desk{padding:24px 12px 60px}.sheet{padding:48px 24px 64px}.brush{display:none}.featured,.row{grid-template-columns:1fr;gap:8px}.featured .index{text-align:left}.margin-note{display:none}}
+</style></head><body>
+<div class="rail"></div>
+<div class="top"><span class="brand">flowli</span><nav><a href="#">主页</a><a href="#">归档</a><a href="#">作品</a><a href="#">友链</a><a href="#">关于</a></nav><span>WRITE · BUILD · OBSERVE</span></div>
+<main class="desk"><article class="sheet">
+  <div class="brush">还如果熟自然红　莫问如何修种</div>
+  <div class="margin-note">MANUSCRIPT / 2026</div>
+  <p class="eyebrow">独立写作 / 前端工程 / 工具观察</p>
+  <h1>把好奇心写下来</h1>
+  <p class="lede">记录技术、工具与日常。这里保存那些不急着得到结论的片段：一次调试、一件工具、一个突然值得记下的日常。</p>
+  <a class="featured" href="#"><time>2026/11/24</time><div><h2>agent 的输出越来越重要</h2><p>重点、层级、真正关键的信息，不该被长篇大论藏起来。</p></div><span class="index">01</span></a>
+  <div class="rules">
+    <a class="row" href="#"><time>2026/11/18</time><h3>agent 为什么总是按照人类的工作量来规划</h3><span>AI / 随笔</span><b>→</b></a>
+    <a class="row" href="#"><time>2026/11/15</time><h3>把博客从能看改到耐看：一次拟物材质的重做</h3><span>DESIGN</span><b>→</b></a>
+    <a class="row" href="#"><time>2026/11/14</time><h3>一个 3px 的偏移 和它背后的 CSS 基线陷阱</h3><span>CSS</span><b>→</b></a>
+    <a class="row" href="#"><time>2026/11/13</time><h3>hover 位移 2px 为什么会出现横向滚动</h3><span>CSS</span><b>→</b></a>
+  </div>
+</article></main>
+</body></html>
