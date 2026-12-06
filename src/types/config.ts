@@ -120,7 +120,7 @@ export enum LinkPreset {
     Diary = 5,
     Albums = 6,
     About = 7,
-    Friends = 8,
+    Tools = 8,
 }
 
 

@@ -7,6 +7,9 @@ node_modules/
 # font generation scratch (source TTFs are large and not shipped)
 /work/fonts/
 
+# retired pages kept locally for reference, not shipped
+/work/retired/
+
 # generated types
 .astro/
 .vercel/

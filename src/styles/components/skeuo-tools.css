@@ -103,6 +103,106 @@
     color: var(--surface);
 }
 
+/* Tools index: a quiet cabinet of installed capabilities. */
+.tool-group-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+.tool-group-index {
+    min-width: 2.25rem;
+    color: var(--ink-faint);
+    font-family: var(--editorial-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    line-height: 2.4;
+}
+
+#content-wrapper .tool-card {
+    display: flex;
+    min-height: 9rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.8rem;
+    border: 0;
+    border-radius: var(--r-md) !important;
+    background-color: var(--enamel) !important;
+    background-image: none !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), var(--lift-1) !important;
+    padding: 1rem 1.1rem;
+    transition: box-shadow var(--motion-touch), translate var(--motion-touch);
+}
+
+html:root.dark #content-wrapper .tool-card {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), var(--lift-1) !important;
+}
+
+#content-wrapper .tool-card:hover {
+    box-shadow: var(--lift-2) !important;
+}
+
+.tool-card--featured {
+    outline: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    outline-offset: -1px;
+}
+
+.tool-card-top,
+.tool-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.tool-card-icon {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-sm);
+    background: var(--well);
+    box-shadow: var(--sink-1);
+    color: var(--accent);
+    font-family: var(--editorial-serif);
+    font-size: 1rem;
+}
+
+.tool-status {
+    color: var(--ink-faint);
+    font-family: var(--editorial-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.tool-status--active {
+    color: var(--accent);
+}
+
+.tool-card-name {
+    color: var(--ink);
+    font-family: var(--editorial-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.tool-card-use {
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+html:root.dark .tool-status {
+    color: var(--ink-soft);
+}
+
+html:root.dark .tool-status--active {
+    color: var(--accent);
+}
+
 /* Page header plates */
 #content-wrapper .card-base > header h1,
 #content-wrapper .card-base > div > header h1 {

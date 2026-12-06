@@ -1,0 +1,120 @@
+---
+export const prerender = true;
+
+import { getEntry, render } from "astro:content";
+
+import { LinkPresets } from "@constants/link-presets";
+import { LinkPreset } from "@/types/config";
+import BackwardButton from "@components/backwardButton.astro";
+import Markdown from "@components/common/markdown.astro";
+import GridLayout from "@layouts/grid.astro";
+import { statusLabel, toolGroups, toolStats } from "@utils/tools";
+
+
+const toolPost = await getEntry("spec", "tools");
+if (!toolPost) {
+    throw new Error("tools page content not found");
+}
+
+const title = toolPost.data.title || LinkPresets[LinkPreset.Tools].name;
+const description = toolPost.data.description || LinkPresets[LinkPreset.Tools].description;
+const { Content, headings } = await render(toolPost);
+const allHeadings = [{ depth: 1, slug: "tools-page-title", text: title }, ...headings];
+
+const typeGlyph: Record<string, string> = {
+    mcp: "⌘",
+    skill: "✦",
+    plugin: "⌁",
+    other: "◇",
+};
+---
+
+<GridLayout title={title} description={description} headings={allHeadings}>
+    <div class="flex w-full flex-col gap-4">
+        <div class="card-base relative min-h-32 overflow-hidden rounded-(--radius-large)">
+            <div class="relative z-10 px-9 py-6">
+                <BackwardButton currentPath={Astro.url.pathname} />
+                <header class="mb-8">
+                    <h1 id="tools-page-title" class="tools-eyebrow mb-3 text-4xl font-bold">
+                        {title}
+                    </h1>
+                    <p class="tools-subtitle max-w-2xl">{description}</p>
+                </header>
+
+                <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div class="tool-stat">
+                        <div class="tool-stat-value">{toolStats.total}</div>
+                        <div class="tool-stat-label">收录工具</div>
+                    </div>
+                    <div class="tool-stat">
+                        <div class="tool-stat-value">{toolStats.groups}</div>
+                        <div class="tool-stat-label">类型分组</div>
+                    </div>
+                    <div class="tool-stat">
+                        <div class="tool-stat-value">{toolStats.active}</div>
+                        <div class="tool-stat-label">正在使用</div>
+                    </div>
+                </div>
+
+                <Markdown class="mb-10">
+                    <Content />
+                </Markdown>
+
+                <div class="space-y-10">
+                    {toolGroups.map((group, groupIndex) => (
+                        <section class="tool-group" aria-labelledby={`tool-group-${group.type}`}>
+                            <div class="tool-group-heading mb-4">
+                                <div class="tool-group-index">0{groupIndex + 1}</div>
+                                <div>
+                                    <h2 id={`tool-group-${group.type}`} class="tool-section-title">
+                                        {group.label}
+                                        <span class="tool-section-count">({group.items.length})</span>
+                                    </h2>
+                                    <p class="tool-stat-label">{group.hint}</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                                {group.items.map((tool) => (
+                                    <article class:list={["tool-card", tool.featured && "tool-card--featured"]}>
+                                        <div class="tool-card-top">
+                                            <div class="tool-card-icon" aria-hidden="true">
+                                                {typeGlyph[tool.type] ?? typeGlyph.other}
+                                            </div>
+                                            <span class:list={["tool-status", tool.status === "active" && "tool-status--active"]}>
+                                                {statusLabel(tool.status)}
+                                            </span>
+                                        </div>
+
+                                        <div class="tool-card-body">
+                                            <h3 class="tool-card-name">{tool.name}</h3>
+                                            <p class="tool-card-use">{tool.use}</p>
+                                        </div>
+
+                                        <div class="tool-card-foot">
+                                            <div class="flex flex-wrap gap-2">
+                                                {tool.tags?.map((tag) => (
+                                                    <span class="tool-chip px-2 py-1 text-xs">{tag}</span>
+                                                ))}
+                                            </div>
+                                            {tool.link && (
+                                                <a
+                                                    class="tool-link tool-link--accent px-3 py-1.5 text-sm"
+                                                    href={tool.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    打开
+                                                </a>
+                                            )}
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        </section>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</GridLayout>

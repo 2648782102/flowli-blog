@@ -141,8 +141,8 @@ export const zh_hant: Translation = {
     [Key.albumsPhotoCount]: "張照片",
     [Key.albumsPhotosCount]: "張照片",
 
-    // 友鏈頁面
-    [Key.friends]: "友鏈",
+    // 工具頁面
+    [Key.tools]: "工具",
 
     // RSS頁面
     [Key.rss]: "RSS 訂閱",

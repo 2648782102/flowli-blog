@@ -1,0 +1,9 @@
+{
+    "name": "note-figures",
+    "type": "skill",
+    "use": "用当前项目的配图管线生成墨线示意图",
+    "link": "https://github.com/2648782102/flowli-blog/blob/main/docs/note-figures.md",
+    "status": "active",
+    "tags": ["博客", "配图"],
+    "featured": true
+}

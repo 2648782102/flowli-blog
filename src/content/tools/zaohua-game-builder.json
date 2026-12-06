@@ -1,0 +1,9 @@
+{
+    "name": "zaohua-game-builder",
+    "type": "mcp",
+    "use": "从模板创建网页游戏，管素材、验证和上传",
+    "link": "https://github.com/2648782102/zaohua",
+    "status": "active",
+    "tags": ["游戏", "素材"],
+    "featured": true
+}

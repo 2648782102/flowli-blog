@@ -1,0 +1,9 @@
+{
+    "name": "ai-draw",
+    "type": "mcp",
+    "use": "把 SVG 绘制和图标生成接到 Claude / Codex 里",
+    "link": "https://github.com/2648782102/ai-draw-mcp",
+    "status": "active",
+    "tags": ["绘图", "SVG"],
+    "featured": true
+}

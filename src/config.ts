@@ -38,7 +38,7 @@ const linkPresetNameMap: Record<string, LinkPreset> = {
     Diary: LinkPreset.Diary,
     Albums: LinkPreset.Albums,
     About: LinkPreset.About,
-    Friends: LinkPreset.Friends,
+    Tools: LinkPreset.Tools,
 };
 
 const normalizeNavbarLink = (

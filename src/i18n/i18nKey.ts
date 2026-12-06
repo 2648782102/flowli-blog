@@ -138,8 +138,8 @@ enum I18nKey {
     albumsPhotoCount = "albumsPhotoCount",
     albumsPhotosCount = "albumsPhotosCount",
 
-    // 友链页面
-    friends = "friends",
+    // 工具页面
+    tools = "tools",
 
     // RSS页面
     rss = "rss",

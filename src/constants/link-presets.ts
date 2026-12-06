@@ -46,11 +46,11 @@ export const LinkPresets: { [key in LinkPreset]: NavbarLink } = {
         icon: "material-symbols:photo-library",
         description: i18n(I18nKey.albumsSubtitle),
     },
-    [LinkPreset.Friends]: {
-        name: i18n(I18nKey.friends),
-        url: "/friends/",
-        icon: "material-symbols:group",
-        description: "收录常去的小站与朋友链接。",
+    [LinkPreset.Tools]: {
+        name: i18n(I18nKey.tools),
+        url: "/tools/",
+        icon: "material-symbols:construction",
+        description: "我常用的 MCP、Skill 与插件索引。",
     },
     [LinkPreset.About]: {
         name: i18n(I18nKey.about),

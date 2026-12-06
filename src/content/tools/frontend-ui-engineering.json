@@ -1,0 +1,7 @@
+{
+    "name": "frontend-ui-engineering",
+    "type": "skill",
+    "use": "把界面做到可上线，照顾响应式和可访问性",
+    "status": "active",
+    "tags": ["前端", "可访问性"]
+}

@@ -141,8 +141,8 @@ export const ja: Translation = {
     [Key.albumsPhotoCount]: "写真",
     [Key.albumsPhotosCount]: "写真",
 
-    // 友達ページ
-    [Key.friends]: "友達",
+    // ツールページ
+    [Key.tools]: "ツール",
 
     // RSSページ
     [Key.rss]: "RSSフィード",

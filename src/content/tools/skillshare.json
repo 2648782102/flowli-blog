@@ -1,0 +1,8 @@
+{
+    "name": "skillshare",
+    "type": "plugin",
+    "use": "统一管理 skill、MCP 和多工具配置",
+    "link": "https://github.com/skillshare-dev/skillshare",
+    "status": "active",
+    "tags": ["配置", "同步"]
+}

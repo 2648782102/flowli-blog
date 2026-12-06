@@ -141,8 +141,8 @@ export const en: Translation = {
     [Key.albumsPhotoCount]: "photo",
     [Key.albumsPhotosCount]: "photos",
 
-    // Friends Page
-    [Key.friends]: "Friends",
+    // Tools Page
+    [Key.tools]: "Tools",
 
     // RSS Page
     [Key.rss]: "RSS Feed",

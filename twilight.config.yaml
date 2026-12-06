@@ -98,8 +98,8 @@ navbar:
             icon: "fa6-solid:diagram-project"
             # 导航描述
             description: "记录做过的项目和尝试过的工具"
-        - # 一级导航链接 - 好友 (预设)
-            "Friends"
+        - # 一级导航链接 - 工具 (预设)
+            "Tools"
         - # 一级导航链接 - 关于 (预设)
             "About"
 
