@@ -53,8 +53,8 @@ const formatDate = (value: Date | string) =>
             <section id="writing-desk" aria-labelledby="home-desk-title">
                 <h2 id="home-desk-title" class="home-section-title">最近写下的</h2>
                 <ul class="post-list">
-                    {remainingPosts.map((entry) => (
-                        <li class="post-item">
+                    {remainingPosts.map((entry, index) => (
+                        <li class="post-item list-enter" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}>
                             <a href={getPostUrl(entry)} class="post-item-title">{entry.data.title}</a>
                             <time class="post-item-date" datetime={new Date(entry.data.published!).toISOString()}>
                                 {new Date(entry.data.published!).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" })}

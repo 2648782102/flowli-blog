@@ -172,10 +172,10 @@ function clearFilters() {
                     {group.posts.length} {i18n(group.posts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
                 </div>
             </div>
-            {#each group.posts as post}
+            {#each group.posts as post, rowIndex}
                 <a href={getPostUrl(post)}
                     aria-label={post.data.title}
-                    class="archive-row btn-plain"
+                    class="archive-row btn-plain list-enter" style="--enter-delay: {Math.min(rowIndex * 30, 240)}ms"
                 >
                     <time datetime={new Date(post.data.published).toISOString()}>{formatDate(post.data.published)}</time>
                     <span class="archive-row-title">{post.data.title}</span>

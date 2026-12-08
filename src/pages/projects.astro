@@ -99,8 +99,8 @@ const getCategoryText = (category: string) => {
                         {i18n(I18nKey.projectsFeatured)}
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {featuredProjects.map((project) => (
-                            <ProjectCard project={project} size="large" showImage={true} maxTechStack={4} />
+                        {featuredProjects.map((project, index) => (
+                            <div class="list-enter" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}><ProjectCard project={project} size="large" showImage={true} maxTechStack={4} /></div>
                         ))}
                     </div>
                 </div>
@@ -120,8 +120,8 @@ const getCategoryText = (category: string) => {
                                 </span>
                             </h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {categoryProjects.map((project) => (
-                                    <ProjectCard project={project} size="medium" showImage={true} maxTechStack={3} />
+                                {categoryProjects.map((project, index) => (
+                                    <div class="list-enter" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}><ProjectCard project={project} size="medium" showImage={true} maxTechStack={3} /></div>
                                 ))}
                             </div>
                         </div>

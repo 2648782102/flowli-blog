@@ -59,8 +59,8 @@ function formatTime(dateString: string): string {
                 <!-- 短文列表 -->
                 <div class="moments-timeline">
                     <div class="timeline-list space-y-4">
-                    {sortedMoments.map(moment => (
-                        <div class="moment-item card-base p-4 md:p-6 lg:p-8 hover:shadow-lg transition-all">
+                    {sortedMoments.map((moment, index) => (
+                        <div class="moment-item card-base list-enter p-4 md:p-6 lg:p-8 hover:shadow-lg" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}>
                                 <div class="moment-content">
                                     {moment.title && (
                                         <h2 class="moment-title text-base md:text-lg lg:text-xl font-bold text-90 mb-2">{moment.title}</h2>

@@ -113,8 +113,8 @@ const getCategoryText = (category: string) => {
                         {i18n(I18nKey.skillsAdvancedTitle)}
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {advancedSkills.map((skill) => (
-                            <SkillCard skill={skill} size="large" showProgress={true} showIcon={true} />
+                        {advancedSkills.map((skill, index) => (
+                            <div class="list-enter" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}><SkillCard skill={skill} size="large" showProgress={true} showIcon={true} /></div>
                         ))}
                     </div>
                 </div>
@@ -135,8 +135,8 @@ const getCategoryText = (category: string) => {
                                 </span>
                             </h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {categorySkills.map((skill) => (
-                                    <SkillCard skill={skill} size="medium" showProgress={true} showIcon={true} />
+                                {categorySkills.map((skill, index) => (
+                                    <div class="list-enter" style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}><SkillCard skill={skill} size="medium" showProgress={true} showIcon={true} /></div>
                                 ))}
                             </div>
                         </div>

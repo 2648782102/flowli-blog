@@ -32,9 +32,10 @@ const albumsData = sortedAlbums.filter(album => album.visible);
             </header>
             <!-- 相册网格 -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {albumsData.map(album => (
+                {albumsData.map((album, index) => (
                     <article
-                        class="album-card group bg-white dark:bg-neutral-900 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-neutral-200 dark:border-neutral-800"
+                        style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}
+                        class="album-card group list-enter overflow-hidden"
                     >
                         <a href={url(`/albums/${album.id}/`)} class="block">
                             <!-- 封面图片 -->

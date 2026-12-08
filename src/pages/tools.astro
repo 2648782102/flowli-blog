@@ -87,8 +87,8 @@ const typeGlyph: Record<string, string> = {
                             </div>
 
                             <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                                {group.items.map((tool) => (
-                                    <article class:list={["tool-card", tool.featured && "tool-card--featured"]}>
+                                {group.items.map((tool, index) => (
+                                    <article class:list={["tool-card", "list-enter", tool.featured && "tool-card--featured"]} style={`--enter-delay: ${Math.min(index * 40, 240)}ms`}>
                                         <div class="tool-card-top">
                                             <div class="tool-card-icon" aria-hidden="true">
                                                 {typeGlyph[tool.type] ?? typeGlyph.other}
