@@ -16,11 +16,16 @@ export default function GlassToolFilter({ options }: Props) {
 
     const select = (next: string) => {
         setValue(next);
+        let visible = 0;
         document
             .querySelectorAll<HTMLElement>(".tool-group[data-tool-type]")
             .forEach((group) => {
-                group.hidden = next !== "all" && group.dataset.toolType !== next;
+                const show = next === "all" || group.dataset.toolType === next;
+                group.hidden = !show;
+                if (show) visible += 1;
             });
+        const empty = document.getElementById("tools-empty");
+        if (empty) empty.hidden = visible !== 0;
     };
 
     return (

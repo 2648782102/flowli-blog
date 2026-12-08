@@ -154,6 +154,11 @@ const allTimelineItems = getTimelineByType();
                     </div>}
                 </div>
             </div>
+            {allTimelineItems.length === 0 && (
+                <div class="page-empty">
+                    <p>还没有时间线条目。</p>
+                </div>
+            )}
         </div>
     </div>
 </GridLayout>

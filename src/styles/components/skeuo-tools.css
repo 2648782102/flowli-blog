@@ -433,6 +433,20 @@ html:root.dark .moments-header {
     border-radius: var(--r-md);
 }
 
+/* One empty-state voice for the index pages. */
+.page-empty,
+.tools-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem 1rem;
+    border: 1px dashed var(--hairline-strong);
+    border-radius: var(--r-md);
+    color: var(--ink-faint);
+    text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
     #content-wrapper .skill-card,
     #content-wrapper .project-card,

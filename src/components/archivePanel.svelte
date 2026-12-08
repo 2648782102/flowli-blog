@@ -33,6 +33,7 @@ let { sortedPosts = [] }: Props = $props();
 let tags = $state<string[]>([]);
 let categories = $state<string[]>([]);
 let uncategorized = $state<string | null>(null);
+let query = $state("");
 
 onMount(() => {
     const params = new URLSearchParams(window.location.search);
@@ -74,6 +75,20 @@ let groups = $derived.by(() => {
             published: new Date(post.data.published),
         },
     }));
+
+    const needle = query.trim().toLowerCase();
+    if (needle) {
+        filteredPosts = filteredPosts.filter((post) => {
+            const haystack = [
+                post.data.title,
+                ...(post.data.tags ?? []),
+                getCategoryPathLabel(post.data.category) ?? "",
+            ]
+                .join(" ")
+                .toLowerCase();
+            return haystack.includes(needle);
+        });
+    }
 
     if (tags.length > 0) {
         filteredPosts = filteredPosts.filter(
@@ -119,7 +134,34 @@ let groups = $derived.by(() => {
 
     return groupedPostsArray;
 });
+
+const hasFilter = $derived(
+    query.trim() !== "" || tags.length > 0 || categories.length > 0 || uncategorized !== null,
+);
+
+function clearFilters() {
+    query = "";
+    tags = [];
+    categories = [];
+    uncategorized = null;
+}
 </script>
+
+<div class="archive-toolbar">
+    <label class="archive-search">
+        <span class="sr-only">搜索归档</span>
+        <input
+            type="search"
+            placeholder="搜索标题 / 标签 / 分类"
+            bind:value={query}
+        />
+    </label>
+    {#if hasFilter}
+        <button type="button" class="archive-clear btn-plain" onclick={clearFilters}>
+            清除筛选
+        </button>
+    {/if}
+</div>
 
 <div id="archive-index">
     {#each groups as group}
@@ -142,4 +184,61 @@ let groups = $derived.by(() => {
             {/each}
         </section>
     {/each}
+    {#if groups.length === 0}
+        <div class="archive-empty">
+            <p>没有匹配的文章。</p>
+            {#if hasFilter}
+                <button type="button" class="btn-plain" onclick={clearFilters}>清除筛选</button>
+            {/if}
+        </div>
+    {/if}
 </div>
+
+<style>
+    .archive-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .archive-search {
+        flex: 1 1 auto;
+        display: flex;
+    }
+    .archive-search input {
+        width: 100%;
+        height: 2.5rem;
+        padding: 0 0.9rem;
+        border: 1px solid var(--hairline);
+        border-radius: var(--r-md);
+        background: var(--well);
+        box-shadow: var(--sink-1);
+        color: var(--ink);
+        font-size: 0.9rem;
+        outline: none;
+        transition: box-shadow var(--motion-touch) var(--ease-settle);
+    }
+    .archive-search input:focus-visible {
+        box-shadow: var(--sink-1), 0 0 0 2px var(--accent);
+    }
+    .archive-search input::placeholder {
+        color: var(--ink-faint);
+    }
+    .archive-clear {
+        flex: 0 0 auto;
+        height: 2.5rem;
+        padding: 0 0.9rem;
+        border-radius: var(--r-md);
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+    }
+    .archive-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 3rem 1rem;
+        color: var(--ink-faint);
+        text-align: center;
+    }
+</style>

@@ -44,6 +44,7 @@ import FontLoader from "@components/fontLoader.astro";
 import ConfigCarrier from "@components/configCarrier.astro";
 import SiteHeader from "@components/chrome/SiteHeader.astro";
 import Footer from "@components/footer.astro";
+import BackToTop from "@components/ui/BackToTop.svelte";
 import "@styles/foundation/editorial-paper.css";
 import "@styles/tokens/theme.css";
 import "@styles/materials/skeuo.css";
@@ -214,6 +215,7 @@ const { enabled: analyticsEnabled, code: analyticsCode } = getAnalyticsConfig();
                 </div>
             </div>
         </div>
+        <BackToTop client:idle />
         <!-- Analytics -->
         {analyticsEnabled && analyticsCode && <Fragment set:html={analyticsCode} />}
     </body>

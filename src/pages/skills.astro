@@ -145,6 +145,11 @@ const getCategoryText = (category: string) => {
             </div>
 
             <!-- 技能分布图表 -->
+            {skillsData.length === 0 && (
+                <div class="page-empty">
+                    <p>还没有收录技能。</p>
+                </div>
+            )}
             <div class="tool-divider mt-12 pt-8">
                 <h2 class="tool-section-title mb-6">
                     {i18n(I18nKey.skillsDistribution)}
