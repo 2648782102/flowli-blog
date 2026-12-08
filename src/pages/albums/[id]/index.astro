@@ -34,11 +34,11 @@ if (!album) {
             <BackwardButton href={url("/albums/")} text={i18n(I18nKey.albumsBackToList)} />
             <!-- 相册标题信息 -->
             <header class="mb-8">
-                <h1 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
+                <h1 class="text-3xl font-bold mb-3">
                     {album.title}
                 </h1>
                 {album.description && (
-                    <p class="text-neutral-600 dark:text-neutral-400 mb-4">
+                    <p class="mb-4">
                         {album.description}
                     </p>
                 )}

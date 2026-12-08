@@ -210,6 +210,24 @@ html:root.dark .tool-status--active {
 }
 
 /*
+ * One page-header voice. Several pages shipped bare Tailwind neutrals
+ * (text-neutral-900 / dark:text-neutral-100) which bypass the ink ladder and
+ * read too hot on the dark sheet. Pin heading + lede to the tokens so every
+ * index page shares the same type scale and contrast in both themes.
+ */
+#content-wrapper .card-base > header h1,
+#content-wrapper .card-base > div > header h1 {
+    color: var(--ink);
+}
+
+#content-wrapper .card-base > header p,
+#content-wrapper .card-base > div > header p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/*
  * Cards nested on the page sheet are coated enamel, not more paper: two paper
  * surfaces at the same value merge into one, so the child has to be a
  * different material to be legible as a separate object.
@@ -336,6 +354,14 @@ html:root.dark #content-wrapper .bg-linear-to-br {
     border-radius: var(--r-md) !important;
     background: var(--metal-mid) !important;
     box-shadow: var(--shadow-raised) !important;
+    padding: 1rem;
+}
+
+.moments-header .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 html:root.dark .moments-header {
@@ -347,6 +373,59 @@ html:root.dark .moments-header {
 .moments-header .stat-number,
 .moments-header .stat-label {
     color: var(--ink) !important;
+}
+
+/* Diary rhythm: one column of moments, breathing room scales with viewport. */
+.moment-item {
+    padding: 1rem;
+}
+
+.moment-text {
+    white-space: pre-line;
+}
+
+.moment-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .moments-header {
+        padding: 1.25rem;
+    }
+    .moment-item {
+        padding: 1.5rem;
+    }
+    .moment-images {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .moments-header {
+        padding: 1.5rem;
+    }
+    .moment-item {
+        padding: 2rem;
+    }
+    .moment-images {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .moments-header .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .moment-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
 }
 
 /* Empty states as recessed wells. */

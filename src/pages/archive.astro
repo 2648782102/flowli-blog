@@ -19,11 +19,11 @@ const sortedPostsList = await getSortedPostsList();
             <BackwardButton currentPath={Astro.url.pathname} />
             <!-- 标题 -->
             <header class="mb-8">
-                <h1 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
+                <h1 class="text-3xl font-bold  mb-3">
                     {pageTitle}
                 </h1>
                 {pageDescription && (
-                    <p class="text-neutral-600 dark:text-neutral-400">
+                    <p class="">
                         {pageDescription}
                     </p>
                 )}

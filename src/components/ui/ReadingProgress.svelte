@@ -55,7 +55,7 @@ onMount(() => {
         height: 100%;
         background: var(--accent);
         box-shadow: none;
-        transition: width 90ms linear;
+        transition: width var(--motion-press) linear;
     }
 
     @media (prefers-reduced-motion: reduce) {
