@@ -36,3 +36,7 @@ pnpm-debug.log*
 
 # stylus check scratch files (the checker used to leave these behind)
 *.tmp.styl
+
+# local glass experiments and retired probes, never shipped
+/work/glass-experiment/
+/work/glass-lab/

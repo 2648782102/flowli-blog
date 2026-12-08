@@ -335,7 +335,9 @@ export async function GET({
         });
     }
 
-    const svg = await satori(template, {
+    /* The template is a plain satori tree, not a React element; with React's
+       types in scope (the glass components) it needs the narrow assertion. */
+    const svg = await satori(template as any, {
         width: 1200,
         height: 630,
         fonts,

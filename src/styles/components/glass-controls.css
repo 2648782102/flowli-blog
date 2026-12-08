@@ -1,0 +1,88 @@
+/*
+ * Liquid Glass controls on the skeuomorphic desk.
+ *
+ * The site keeps its paper sheet, enamel panels and brushed-metal rail, and
+ * the header stays plain metal tabs. Only controls that sit over flowing
+ * content — the article back link, the tools filter lens and the 404 pill —
+ * are drawn by the Liquid Glass engine, so the
+ * refraction has something to bend and the chrome never becomes a second
+ * material system.
+ *
+ * Geometry lives here; the glass itself is painted by the WebGL engine, and
+ * without WebGL2 the components' own CSS fallback takes over.
+ */
+
+/* ---------- Article back control ---------- */
+.glass-history-back {
+    /*
+     * Calibrated by pixel diff, not by reading the old markup: at 12px the
+     * article sheet sat 4px high, at 8px it sat 8px high. 16px puts it back on
+     * the baseline, so the chrome swap never moves the paper.
+     */
+    margin-bottom: 1rem;
+}
+
+.glass-history-back__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ---------- Tools filter: the travelling lens ---------- */
+/*
+ * The page heading reuses the eyebrow class in markup, but a display-size
+ * heading must not sit in the faint tier: on the dark plate that measured
+ * ~2:1. Lift only the heading, leave the small labels faint.
+ */
+#content-wrapper h1.tools-eyebrow {
+    color: var(--ink);
+}
+
+.glass-tool-filter {
+    margin-bottom: 1.5rem;
+}
+
+.glass-tool-filter__lens {
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: var(--lift-1);
+}
+
+html:root.dark .glass-tool-filter__lens {
+    background: rgb(255 255 255 / 0.16);
+}
+
+/* ---------- 404 pill over the giant number ---------- */
+.glass-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.glass-home-link__icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.glass-history-back__arrow {
+    width: 0.95rem;
+    height: 0.95rem;
+    transition: translate var(--motion-touch);
+}
+
+.glass-history-back__link:hover .glass-history-back__arrow {
+    translate: -2px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-history-back__arrow {
+        transition: none;
+    }
+}

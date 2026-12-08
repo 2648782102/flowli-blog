@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import svelte, { vitePreprocess } from "@astrojs/svelte";
+import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import swup from "@swup/astro";
 import mdx from "@astrojs/mdx";
@@ -121,6 +122,12 @@ export default defineConfig({
         }),
         mdx(),
         sitemap(),
+        /*
+         * React is here for Liquid Glass: its components are React 19 islands
+         * that draw themselves in a shared WebGL2 canvas. Everything else on
+         * the site stays Astro/Svelte.
+         */
+        react(),
         svelte({
             preprocess: vitePreprocess(),
         }),

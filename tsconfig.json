@@ -7,7 +7,7 @@
         "jsxImportSource": "react",
         "strictNullChecks": true,
         "allowJs": false,
-        "declaration": true,
+        "declaration": false,
         "resolveJsonModule": true,
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,

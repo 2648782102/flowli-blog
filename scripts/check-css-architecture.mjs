@@ -30,6 +30,7 @@ const ALLOWED = {
         "skeuo-home.css",
         "skeuo-read.css",
         "skeuo-tools.css",
+        "glass-controls.css",
     ]),
     motion: new Set(["motion.css"]),
 };
@@ -46,6 +47,7 @@ const IMPORT_ORDER = [
     '@styles/layout/skeuo-layout.css',
     '@styles/layout/site-layout.css',
     '@styles/components/site-header.css',
+    '@styles/components/glass-controls.css',
     '@styles/motion/motion.css',
 ];
 
@@ -105,4 +107,4 @@ if (errors.length) {
     process.exit(1);
 }
 
-console.log("CSS architecture OK: 12 layered imports, 6 directories, no hardcoded base.");
+console.log("CSS architecture OK: 13 layered imports, 6 directories, no hardcoded base.");
