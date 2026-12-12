@@ -59,11 +59,14 @@ const typeGlyph: Record<string, string> = {
 
                 <GlassToolFilter
                     client:load
+                    total={toolStats.total}
                     options={[
-                        { value: "all", label: "全部" },
+                        { value: "all", label: "全部", count: toolStats.total },
                         ...toolGroups.map((group) => ({
                             value: group.type,
                             label: group.label,
+                            glyph: typeGlyph[group.type] ?? typeGlyph.other,
+                            count: group.items.length,
                         })),
                     ]}
                 />

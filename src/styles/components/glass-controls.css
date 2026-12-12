@@ -43,16 +43,84 @@
 }
 
 .glass-tool-filter {
-    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+/*
+ * The track is a well cut into the sheet — the same recessed slot the stat
+ * readouts use — so the travelling lens reads as a key lifted out of it.
+ */
+.glass-tool-filter__tabs {
+    height: 2.75rem;
+    padding: 0.25rem;
+    border: 1px solid var(--hairline);
+    background: var(--well) !important;
+    box-shadow: var(--sink-1);
+}
+
+.glass-tool-filter__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.glass-tool-filter__glyph {
+    font-family: var(--editorial-serif);
+    font-size: 0.85rem;
+    color: var(--accent);
+    opacity: 0.75;
+}
+
+.glass-tool-filter__count {
+    min-width: 1.15rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink-faint);
+    font-family: var(--editorial-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    line-height: 1.15rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.glass-tool-filter__summary {
+    flex: 0 0 auto;
+    color: var(--ink-faint);
+    font-family: var(--editorial-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
 }
 
 .glass-tool-filter__lens {
-    background: rgb(255 255 255 / 0.9);
-    box-shadow: var(--lift-1);
+    background: var(--enamel);
+    box-shadow: var(--lift-2);
 }
 
 html:root.dark .glass-tool-filter__lens {
-    background: rgb(255 255 255 / 0.16);
+    background: color-mix(in srgb, var(--enamel) 80%, white 8%);
+    box-shadow: var(--lift-2);
+}
+
+html:root.dark .glass-tool-filter__count {
+    background: rgb(255 255 255 / 0.1);
+}
+
+@media (max-width: 640px) {
+    .glass-tool-filter {
+        flex-wrap: wrap;
+    }
+    .glass-tool-filter__tabs {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
 }
 
 /* ---------- 404 pill over the giant number ---------- */
