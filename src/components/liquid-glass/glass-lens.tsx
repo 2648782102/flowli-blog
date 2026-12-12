@@ -312,9 +312,11 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
           return false
         }
         const moving = a || b || c || d || e || f || g
-        // The lens has landed, and stays for as long as its light does: handed back to the flat
-        // highlight sooner, the rest of the light would go out in one frame.
-        if (!moving && !pressed && !apart && !engine.lit(view)) stop()
+        // Hand the selection back to the flat highlight as soon as the springs rest. Waiting
+        // for the landing light to fade kept the tab looking unselected for ~1.5s after the
+        // travel ended (GLOW's hold + critical fade); the light still plays out on the glass
+        // over the highlight, it just no longer gates the active state.
+        if (!moving && !pressed && !apart) stop()
         return moving
       },
       lens: () => {
