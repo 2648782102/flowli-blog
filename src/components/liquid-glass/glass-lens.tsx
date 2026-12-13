@@ -311,7 +311,9 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
         // after the lens has visually landed, and `moving` kept the flat highlight hidden for
         // all of it. Below a twentieth of a percent nothing on screen changes — snap it home.
         let pressRinging = e
-        if (!open && press.x < 0.005 && Math.abs(press.v) < 0.05) {
+        // 2% of the press is sub-pixel on a 32px option (the swell it drives is ≤0.7px);
+        // the under-damped tail below that is invisible, so snap it home instead of ringing.
+        if (!open && press.x < 0.02 && Math.abs(press.v) < 0.2) {
           press.x = press.v = 0
           pressRinging = false
         }
