@@ -248,6 +248,7 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
     }
     const stop = () => {
       active = false
+      handedBack = false
       press.x = press.v = 0
       apart = leaving = false
       bud.x = 1
@@ -264,10 +265,13 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
       }, 400)
     }
     let wasTraveling = false
+    /** The active pill was handed back early (lens visually home); don't re-hide it while the last springs rest. */
+    let handedBack = false
     const start = () => {
       if (active || !target) return
       place(target)
       active = true
+      handedBack = false
     }
 
     const view: GlassView = {
@@ -311,9 +315,9 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
         // after the lens has visually landed, and `moving` kept the flat highlight hidden for
         // all of it. Below a twentieth of a percent nothing on screen changes — snap it home.
         let pressRinging = e
-        // 2% of the press is sub-pixel on a 32px option (the swell it drives is ≤0.7px);
-        // the under-damped tail below that is invisible, so snap it home instead of ringing.
-        if (!open && press.x < 0.02 && Math.abs(press.v) < 0.2) {
+        // 8% of the press swells the rim by ~0.5px on a 32px option — the last visible
+        // frame of the settle. Below it the under-damped tail is invisible: snap home.
+        if (!open && press.x < 0.08 && Math.abs(press.v) < 1) {
           press.x = press.v = 0
           pressRinging = false
         }
@@ -322,10 +326,19 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
           return false
         }
         const moving = a || b || c || d || pressRinging || f || g
-        // Hand the selection back to the flat highlight as soon as the springs rest. Waiting
-        // for the landing light to fade kept the tab looking unselected for ~1.5s after the
-        // travel ended (GLOW's hold + critical fade); the light still plays out on the glass
-        // over the highlight, it just no longer gates the active state.
+        // The active pill returns the moment the lens is *visually* home — within 2% of the
+        // option's width — not when every spring has fully settled. The remaining sub-pixel
+        // glide and the landing light keep playing on the glass above the pill; neither
+        // gates the selected state any more.
+        const home =
+          !pressed && !apart && !leaving && dragX === null &&
+          Math.abs(mx.x - goal.x) < target.w * 0.06 &&
+          Math.abs(mw.x - goal.w) < target.w * 0.06
+        if (home && !handedBack) {
+          handedBack = true
+          delete root.dataset.glassMoving
+          delete root.dataset.glassTraveling
+        }
         if (!moving && !pressed && !apart) stop()
         return moving
       },
@@ -413,7 +426,7 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
       },
       // The flat highlight hides only once the lens has drawn its first frame.
       drawn: () => {
-        if (!active || 'glassMoving' in root.dataset) return
+        if (!active || handedBack || 'glassMoving' in root.dataset) return
         root.dataset.glassMoving = ''
         root.dataset.glassTraveling = ''
       },
