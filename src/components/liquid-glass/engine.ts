@@ -495,7 +495,7 @@ export const SPRINGS = {
   budOut: { omega: 10.8, zeta: 0.75 },
   budIn: { omega: 31.46, zeta: 1 },
   /** A lens sliding to the newly selected option. */
-  slide: { omega: 14, zeta: 0.75 },
+  slide: { omega: 17, zeta: 0.85 },
   /** A dragged lens following the finger. */
   drag: { omega: 40, zeta: 0.999 },
 } as const

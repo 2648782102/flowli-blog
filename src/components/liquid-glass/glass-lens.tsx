@@ -307,11 +307,19 @@ export function GlassLens({ value, disabled = false }: GlassLensProps) {
         else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = ''
         const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt)
         const g = stepSpring(bud, leaving ? 0 : 1, SPRINGS.press, dt)
+        // The press spring relaxes under-damped (zeta 0.6): its invisible tail rings for ~0.8s
+        // after the lens has visually landed, and `moving` kept the flat highlight hidden for
+        // all of it. Below a twentieth of a percent nothing on screen changes — snap it home.
+        let pressRinging = e
+        if (!open && press.x < 0.005 && Math.abs(press.v) < 0.05) {
+          press.x = press.v = 0
+          pressRinging = false
+        }
         if (leaving && bud.x < 0.02) {
           stop()
           return false
         }
-        const moving = a || b || c || d || e || f || g
+        const moving = a || b || c || d || pressRinging || f || g
         // Hand the selection back to the flat highlight as soon as the springs rest. Waiting
         // for the landing light to fade kept the tab looking unselected for ~1.5s after the
         // travel ended (GLOW's hold + critical fade); the light still plays out on the glass
