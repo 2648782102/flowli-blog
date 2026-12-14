@@ -129,7 +129,7 @@ html:root {
     --home-column: 52rem;
     /* Wall couplet: the brushed lines either side of the column. In rem, so the
        root-size ramp scales them with the rest of the page. */
-    --couplet-size: 2.8rem;
+    --couplet-size: 3.6rem;
     /*
      * Ink density, not a fixed colour: the line is the page ink mixed into the
      * desk, so one number controls how far it recedes in each theme. 58% lands
@@ -137,7 +137,7 @@ html:root {
      * same value in dark mode gives 6.1:1 — brighter than body copy — because
      * light-on-dark gains contrast faster; 44% brings it back to ~4.1:1.
      */
-    --couplet-ink: 48%;
+    --couplet-ink: 34%;
 }
 
 @media (min-width: 1240px) {
@@ -154,7 +154,7 @@ html:root {
          * 1440, 65px at 1916 and 82px at 3840, always clearly larger than the
          * heading without competing with it (the ink is still mixed down).
          */
-    --couplet-size: 2.8rem;
+    --couplet-size: clamp(3.6rem, 4.2vw, 5rem);
     }
 }
 
@@ -172,7 +172,7 @@ html:root {
 html:root.dark {
     color-scheme: dark;
 
-    --couplet-ink: 38%;
+    --couplet-ink: 30%;
 
     --paper: #0b0f15;
     --paper-deep: #080b10;

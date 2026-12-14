@@ -21,11 +21,11 @@ let canvas: HTMLCanvasElement;
 const SIM = 160;
 const DYE = 512;
 const PRESSURE_ITERS = 20;
-const CURL = 22;
-const VEL_DISS = 0.28;
-const DYE_DISS = 0.62;
-const SPLAT_FORCE = 5200;
-const SPLAT_RADIUS = 0.0016;
+const CURL = 14;
+const VEL_DISS = 0.4;
+const DYE_DISS = 1.1;
+const SPLAT_FORCE = 3200;
+const SPLAT_RADIUS = 0.0011;
 
 const VERT = `#version 300 es
 precision highp float;
@@ -159,8 +159,11 @@ void main(){
   vec3 tint = (dye.r * uInk + dye.g * uAccent + dye.b * uInk * 0.55) / max(body, 1e-3);
   // Ink pools where it is thick: the rim of a bloom darkens before the core.
   float rim = clamp(bodyAt(vUv + uTexel * 2.0) + bodyAt(vUv - uTexel * 2.0) - 2.0 * body, 0.0, 0.5);
-  float alpha = 1.0 - exp(-body * 1.5);
-  alpha *= mix(0.34, 0.55, uDark);
+  float alpha = 1.0 - exp(-body * 1.15);
+  // A wash behind the paper, never a second focal layer: most of the ink
+  // stays in the outer margins, and the centre holds the reading column.
+  float centre = 1.0 - smoothstep(0.12, 0.42, abs(vUv.x - 0.5));
+  alpha *= mix(0.10, 0.22, uDark) * (1.0 - centre * 0.72);
   tint *= 1.0 - rim * mix(0.35, 0.0, uDark);
   outColor = vec4(tint * alpha, alpha);
 }`);
@@ -368,7 +371,7 @@ onMount(() => {
             const dy = (y - py) * SPLAT_FORCE;
             if (Math.abs(dx) + Math.abs(dy) > 0.4) {
                 const accentBias = Math.random() < 0.3 ? 0.5 : 0.06;
-                splat(x, y, dx, dy, [0.34, accentBias, 0.1]);
+        splat(x, y, dx, dy, [0.22, accentBias * 0.35, 0.07]);
             }
         }
         px = x;
@@ -378,8 +381,8 @@ onMount(() => {
 
     // Autonomous emitters: two slow orbits keep the tray alive untouched.
     const emitters = [
-        { phase: 0, speed: 0.11, rx: 0.36, ry: 0.3, cx: 0.24, cy: 0.55 },
-        { phase: Math.PI, speed: -0.08, rx: 0.3, ry: 0.34, cx: 0.78, cy: 0.42 },
+        { phase: 0, speed: 0.06, rx: 0.12, ry: 0.26, cx: 0.1, cy: 0.55 },
+        { phase: Math.PI, speed: -0.045, rx: 0.12, ry: 0.28, cx: 0.9, cy: 0.42 },
     ];
     let emitClock = 0;
 
@@ -387,7 +390,7 @@ onMount(() => {
         const simTexel = [1 / velocity.read.w, 1 / velocity.read.h];
 
         emitClock += dt;
-        if (emitClock > 0.09) {
+        if (emitClock > 0.16) {
             emitClock = 0;
             for (const em of emitters) {
                 const a = t * em.speed * Math.PI * 2 + em.phase;
@@ -396,7 +399,7 @@ onMount(() => {
                 const dx = -Math.sin(a) * em.rx * em.speed * 900;
                 const dy = Math.cos(a * 1.3) * em.ry * em.speed * 900;
                 const accentBias = em.speed > 0 ? 0.05 : 0.4;
-                splat(x, y, dx, dy, [0.16, accentBias, 0.05], SPLAT_RADIUS * 2.2);
+                splat(x, y, dx, dy, [0.12, accentBias * 0.3, 0.04], SPLAT_RADIUS * 1.8);
             }
         }
 
@@ -521,8 +524,8 @@ onMount(() => {
     canvas.addEventListener("webglcontextlost", onLost);
 
     // An opening stir so the first frame is already alive.
-    splat(0.3, 0.62, 260, 120, [0.5, 0.08, 0.12], SPLAT_RADIUS * 3);
-    splat(0.74, 0.4, -220, -90, [0.1, 0.42, 0.06], SPLAT_RADIUS * 3);
+    splat(0.09, 0.62, 130, 60, [0.3, 0.05, 0.08], SPLAT_RADIUS * 2);
+    splat(0.91, 0.4, -110, -45, [0.06, 0.18, 0.04], SPLAT_RADIUS * 2);
     start();
 
     return () => {
